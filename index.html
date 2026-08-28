@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Cars</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #222;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #111;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            color: #ff3b30;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: #ff3b30;
+        }
+
+        /* Hero */
+        .hero {
+            height: 500px;
+            background: linear-gradient(
+                rgba(0, 0, 0, 0.6),
+                rgba(0, 0, 0, 0.6)
+            ),
+            url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ff3b30;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #d92820;
+        }
+
+        /* Cars */
+        .cars {
+            padding: 60px 8%;
+        }
+
+        .cars h2 {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 40px;
+        }
+
+        .car-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .car-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .car-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff3b30;
+            margin-bottom: 15px;
+        }
+
+        /* About */
+        .about {
+            background-color: #111;
+            color: white;
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.7;
+            color: #ccc;
+        }
+
+        /* Registration */
+        .registration {
+            background-color: #eeeeee;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .registration h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .registration > p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .registration-form {
+            background-color: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff3b30;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ff3b30;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            background-color: #d92820;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 35px;
+            }
+
+            .car-container {
+                grid-template-columns: 1fr;
+            }
+
+            .registration-form {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>Dream Cars</h1>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#cars">Cars</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div>
+            <h2>Find Your Dream Car</h2>
+            <p>Luxury, speed and style — all in one place.</p>
+            <a href="#cars" class="btn">View Cars</a>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section class="cars" id="cars">
+        <h2>Our Cars</h2>
+
+        <div class="car-container">
+
+            <!-- Car 1 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80"
+                     alt="Sports Car">
+
+                <div class="car-info">
+                    <h3>Sports Car</h3>
+                    <p>Powerful engine with a modern design.</p>
+                    <div class="price">$75,000</div>
+                    <a href="#contact" class="btn">Buy Now</a>
+                </div>
+            </div>
+
+            <!-- Car 2 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=800&q=80"
+                     alt="Luxury Car">
+
+                <div class="car-info">
+                    <h3>Luxury Sedan</h3>
+                    <p>Comfortable, elegant and perfect for long drives.</p>
+                    <div class="price">$60,000</div>
+                    <a href="#contact" class="btn">Buy Now</a>
+                </div>
+            </div>
+
+            <!-- Car 3 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80"
+                     alt="Red Sports Car">
+
+                <div class="car-info">
+                    <h3>Red Racer</h3>
+                    <p>Fast, stylish and built for performance.</p>
+                    <div class="price">$90,000</div>
+                    <a href="#contact" class="btn">Buy Now</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About Us</h2>
+
+        <p>
+            Welcome to Dream Cars. We offer a collection of stylish,
+            powerful and luxurious cars for people who love driving.
+            Find your perfect car and start your journey today.
+        </p>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration" id="register">
+        <h2>Create Your Account</h2>
+
+        <p>Register with Dream Cars to explore our latest vehicles.</p>
+
+        <form class="registration-form">
+
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input
+                    type="text"
+                    id="fullname"
+                    name="fullname"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="car">Interested Car</label>
+
+                <select id="car" name="car" required>
+                    <option value="">-- Select a car --</option>
+                    <option value="sports-car">Sports Car</option>
+                    <option value="luxury-sedan">Luxury Sedan</option>
+                    <option value="red-racer">Red Racer</option>
+                </select>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Register
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+
+        <p>Interested in one of our cars? Get in touch with us!</p>
+
+        <a href="mailto:info@dreamcars.com" class="btn">
+            Contact Us
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Dream Cars. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
